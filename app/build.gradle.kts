@@ -53,7 +53,8 @@ dependencies {
     implementation("androidx.compose.material:material:1.6.1")
     implementation("androidx.activity:activity-compose:1.8.2")
     implementation(libs.androidx.ui.tooling.preview.android)
-   // implementation(libs.androidx.livedata)
+   // implementation(libs.androidx.material3.android)
+    // implementation(libs.androidx.livedata)
 
 
 

@@ -17,6 +17,7 @@ uiAndroid = "1.9.5"
 uiToolingPreviewAndroid = "1.9.5"
 
 
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-livedata = { module = "androidx.compose.runtime:livedata", version.ref = "livedata" }

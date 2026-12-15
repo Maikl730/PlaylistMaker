@@ -21,13 +21,10 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,8 +34,6 @@ import com.michael.playlistmaker.domain.settings.api.ThemeSwitcherControlInterac
 import com.michael.playlistmaker.presentation.settings.SettingsViewModel
 import com.michael.playlistmaker.util.YsDisplayMedium
 import com.michael.playlistmaker.util.YsDisplayRegular
-//import com.michael.playlistmaker.util.YsDisplayMedium
-//import com.michael.playlistmaker.util.YsDisplayRegular
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.java.KoinJavaComponent.getKoin
 
@@ -116,7 +111,6 @@ class SettingFragment: Fragment()
                     text = stringResource(R.string.settings),
                     fontSize = 22.sp,
                     fontFamily = YsDisplayMedium,
-                    // fontWeight = FontWeight.SemiBold,
                     color = textColor,
                     modifier = Modifier.padding(
                         top = 14.dp,
@@ -135,7 +129,6 @@ class SettingFragment: Fragment()
                         modifier = Modifier.weight(1f),
                         fontFamily = YsDisplayRegular,
                         fontSize = 16.sp,
-                        //fontWeight = FontWeight.Normal,
                         color = textColor
                     )
 
@@ -195,7 +188,6 @@ class SettingFragment: Fragment()
                 modifier = Modifier.weight(1f),
                 fontFamily = YsDisplayRegular,
                 fontSize = 16.sp,
-                //fontWeight = FontWeight.Normal,
                 color = textColor
             )
 
@@ -219,15 +211,5 @@ class SettingFragment: Fragment()
         viewModel?.observeDoIntent()?.observe(viewLifecycleOwner) {
             startActivity(it!!)
         }
-
-
-            /*
-
-        binding.switchTheme.isChecked =  themeSwitcherControlInteractor.getPosition()
-        binding.switchTheme.setOnCheckedChangeListener { switcher, checked ->
-            themeSwitcherControlInteractor.switchTheme(checked)
-        }
-
-             */
     }
 }
