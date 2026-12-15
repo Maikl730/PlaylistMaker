@@ -17,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 
+
 class TracksViewModel(private val tracksInteractor: TracksInteractor,private val trackHistoryInteractor: TrackHistoryInteractor): ViewModel() {
 
     private var searchJob: Job? = null
@@ -59,23 +60,7 @@ class TracksViewModel(private val tracksInteractor: TracksInteractor,private val
                 }
             }
         }
-/*
-            val consumer = object : TrackHistoryInteractor.HistoryConsumer {
-                override fun consume(searchHistory: List<Track>?) {
-                    val handler = Handler(Looper.getMainLooper())
-                    handler.post {
-                        if (searchHistory != null){
-                            renderState(TracksState(searchHistory, false, null,true))
-                        }else{
-                            renderState(TracksState(null, false, null,true))
-                        }
-                    }
-                }
 
-            }
-
-        trackHistoryInteractor.getHistory(consumer)
- */
     }
 
     fun processResult(foundTracks: List<Track>?, errorMessage: String?){
@@ -119,6 +104,19 @@ class TracksViewModel(private val tracksInteractor: TracksInteractor,private val
 
     fun historyIsEmpty():Boolean{
         return trackHistoryInteractor.isEmpty()
+    }
+
+
+
+
+
+    fun onSearchTextChanged(newText: String) {
+        if (newText.isEmpty()) {
+            searchJob?.cancel()
+            showHistory()
+        } else {
+            searchDebounce(newText)
+        }
     }
 
 }

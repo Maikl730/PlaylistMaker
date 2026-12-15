@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="all_text">#FFFFFFFF</color>
+    <color name="text_field">#FFFFFFFF</color>
+    <color name="all_back">#1A1B22</color>
+    <color name="btn_text">#1A1B22</color>
+    <color name="btn_back">#FFFFFFFF</color>
+    <color name="icon_back">#1A1B22</color>
+    <color name="search_text">#1A1B22</color>
+</resources>

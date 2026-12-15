@@ -1,6 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+
+    alias(libs.plugins.kotlin.compose)
+
     id("kotlin-parcelize")
     id("com.google.devtools.ksp")
 }
@@ -12,6 +15,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        compose = true
     }
 
     defaultConfig {
@@ -44,7 +48,16 @@ android {
 
 dependencies {
 
-   // implementation(libs.androidx.ui.android)
+
+    implementation("androidx.compose.ui:ui:1.6.1")
+    implementation("androidx.compose.material:material:1.6.1")
+    implementation("androidx.activity:activity-compose:1.8.2")
+    implementation(libs.androidx.ui.tooling.preview.android)
+   // implementation(libs.androidx.livedata)
+
+
+
+// implementation(libs.androidx.ui.android)
     val room_version = "2.8.4"
     implementation("androidx.room:room-runtime:${room_version}")
 // Kotlin Symbol Processing (KSP)
@@ -75,9 +88,12 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
+    implementation("io.coil-kt.coil3:coil-compose:3.3.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.3.0")
+
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    implementation(libs.material)
 }
+
