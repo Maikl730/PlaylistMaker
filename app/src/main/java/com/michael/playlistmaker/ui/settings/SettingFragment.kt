@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -50,6 +51,9 @@ class SettingFragment: Fragment()
         savedInstanceState: Bundle?
     ): View? {
         return ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(
+                ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+            )
             setContent {
                 SettingsScreen(
                     themeSwitcherControlInteractor.getPosition(),
@@ -62,147 +66,6 @@ class SettingFragment: Fragment()
             }
         }
     }
-
-    @Composable
-    @Preview(name = "portrait", showSystemUi = true)
-    private fun preveiw() {
-
-        SettingsScreen(
-            false,
-            {},
-            {},
-            {},
-            {},
-            modifier = Modifier.fillMaxSize()
-        )
-    }
-
-
-
-    @Composable
-    fun SettingsScreen(
-        darkThemeEnabled: Boolean,
-        onDarkThemeChange: (Boolean) -> Unit,
-        onShareClick: () -> Unit,
-        onSupportClick: () -> Unit,
-        onAgreementClick: () -> Unit,
-        modifier: Modifier = Modifier,
-    ) {
-
-        var textColor = colorResource(R.color.YPblack)
-        var backColor = colorResource(R.color.white)
-        if (darkThemeEnabled == true){
-            textColor = colorResource(R.color.white)
-            backColor = colorResource(R.color.YPblack)
-        }
-
-        Box (
-            modifier = modifier
-                .fillMaxSize()
-                .background(backColor)
-        ){
-            Column(
-                modifier = modifier
-                    .fillMaxSize()
-                    .padding(start = 16.dp, end = 12.dp)
-                    .background(backColor)
-            ) {
-                Text(
-                    text = stringResource(R.string.settings),
-                    fontSize = 22.sp,
-                    fontFamily = YsDisplayMedium,
-                    color = textColor,
-                    modifier = Modifier.padding(
-                        top = 14.dp,
-                        bottom = 40.dp,
-                    )
-                )
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(61.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.dark_theme),
-                        modifier = Modifier.weight(1f),
-                        fontFamily = YsDisplayRegular,
-                        fontSize = 16.sp,
-                        color = textColor
-                    )
-
-                    Switch(
-                        checked = darkThemeEnabled,
-                        onCheckedChange = { onDarkThemeChange(it) }
-                    )
-                }
-
-                SettingsRow(
-                    title = stringResource(R.string.share),
-                    onClick = onShareClick,
-                    R.drawable.share,
-                    darkThemeEnabled
-                )
-
-                SettingsRow(
-                    title = stringResource(R.string.write_support),
-                    onClick = onSupportClick,
-                    R.drawable.support,
-                    darkThemeEnabled
-                )
-
-                SettingsRow(
-                    title = stringResource(R.string.user_declaration),
-                    onClick = onAgreementClick,
-                    R.drawable.arrow_forward,
-                    darkThemeEnabled
-                )
-            }
-        }
-
-    }
-
-
-    @Composable
-    private fun SettingsRow(
-        title: String,
-        onClick: () -> Unit,
-        @DrawableRes trailingRes: Int? = null,
-        darkThemeEnabled: Boolean
-    ) {
-        var textColor = colorResource(R.color.YPblack)
-        if (darkThemeEnabled == true){
-            textColor = colorResource(R.color.white)
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(61.dp)
-                .clickable(onClick = onClick),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = title,
-                modifier = Modifier.weight(1f),
-                fontFamily = YsDisplayRegular,
-                fontSize = 16.sp,
-                color = textColor
-            )
-
-            if (trailingRes != null) {
-                Image(
-                    painter = painterResource(trailingRes),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(start = 12.dp)
-                        .size(24.dp)
-                )
-            }
-        }
-    }
-
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
