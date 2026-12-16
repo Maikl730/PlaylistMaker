@@ -14,7 +14,9 @@ import com.michael.playlistmaker.domain.search.models.Track
 import com.michael.playlistmaker.ui.search.models.TracksState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+
 
 
 class TracksViewModel(private val tracksInteractor: TracksInteractor,private val trackHistoryInteractor: TrackHistoryInteractor): ViewModel() {
@@ -50,6 +52,7 @@ class TracksViewModel(private val tracksInteractor: TracksInteractor,private val
     fun showHistory(){
 
         viewModelScope.launch {
+            /*
             trackHistoryInteractor.getHistory().collect{
                 tracks ->
                 if(tracks!=null){
@@ -58,24 +61,11 @@ class TracksViewModel(private val tracksInteractor: TracksInteractor,private val
                     renderState(TracksState(null, false, null,true))
                 }
             }
+             */
+            val tracks = trackHistoryInteractor.getHistory().first()
+            renderState(TracksState(tracks, false, null, true))
         }
-/*
-            val consumer = object : TrackHistoryInteractor.HistoryConsumer {
-                override fun consume(searchHistory: List<Track>?) {
-                    val handler = Handler(Looper.getMainLooper())
-                    handler.post {
-                        if (searchHistory != null){
-                            renderState(TracksState(searchHistory, false, null,true))
-                        }else{
-                            renderState(TracksState(null, false, null,true))
-                        }
-                    }
-                }
 
-            }
-
-        trackHistoryInteractor.getHistory(consumer)
- */
     }
 
     fun processResult(foundTracks: List<Track>?, errorMessage: String?){
@@ -98,6 +88,9 @@ class TracksViewModel(private val tracksInteractor: TracksInteractor,private val
     }
 
     fun searchMusic(text:String){
+        if (text.isBlank()) return
+        lastSearch = text
+
         renderState(TracksState(null,true,null,false))
 
         viewModelScope.launch {
@@ -113,12 +106,14 @@ class TracksViewModel(private val tracksInteractor: TracksInteractor,private val
         showToast.postValue(state.errorMessage)
     }
 
-    override fun onCleared() {
-        super.onCleared()
-    }
 
-    fun historyIsEmpty():Boolean{
-        return trackHistoryInteractor.isEmpty()
+    fun onSearchTextChanged(newText: String) {
+        if (newText.isEmpty()) {
+            searchJob?.cancel()
+            showHistory()
+        } else {
+            searchDebounce(newText)
+        }
     }
 
 }
